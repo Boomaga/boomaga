@@ -26,6 +26,9 @@
 
 [![Packaging status](https://repology.org/badge/vertical-allrepos/boomaga.svg?columns=3)](https://repology.org/project/boomaga/versions)
 
+Often, these official packages host an earlier version. A later version is available for some distributions in https://github.com/Boomaga/boomaga/#installation.
+Please contact your distribution's packagers to update the official package.
+
 *We are looking for volunteers to help maintain this project.*
 
 
@@ -131,13 +134,15 @@ discovered bugs to [Issue tracker](https://github.com/Boomaga/boomaga/issues), o
 Installation
 ===========
 
-One simple solution is to install the program from the package manager of your distribution. 
+One simple solution is to install the program from the package manager of your distribution. You can also get the latest version from the following sources:
 
 - For Ubuntu/Mint, use the Official PPA, as described [here](https://github.com/Boomaga/boomaga/wiki/How-to-Install-Boomaga-in-LinuxMint-or-Ubuntu#method-1--install-via-ppa).
 
 - For Debian, please head over to the prebuilt .deb packages in [GitHub releases](https://github.com/Boomaga/boomaga/releases/latest).
 
 - For Arch Linux, use the [AUR package](https://aur.archlinux.org/packages/boomaga), `yay -S boomaga`.
+
+- For OpenSUSE, you can use this [unofficial build](https://build.opensuse.org/package/show/home:Sauerland:sane/boomaga) by Stephan Hemeier (Sauerland) for the latest version.
 
 Should you wish to build the program from the sources, please refer to [INSTALL.txt](INSTALL.txt) for more information.
 
