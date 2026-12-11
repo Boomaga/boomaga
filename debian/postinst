@@ -63,7 +63,9 @@ case "$1" in
 			# 2) Find the default paper size.
 			size="$(LC_ALL=C paperconf 2>/dev/null)" || size=a4
 			# 3) Create the queue.
-			echo | lpadmin -h /run/cups/cups.sock -p $queue -v boomaga:/ -m /usr/share/ppd/boomaga/boomaga.ppd -o printer-is-shared=no -o PageSize=$size 2>/dev/null || :
+			# Use -P with the PPD path: -m expects a cups-driverd model
+			# name (lsb/usr/boomaga/boomaga.ppd), not a file path.
+			echo | lpadmin -h /run/cups/cups.sock -p $queue -v boomaga:/ -P /usr/share/ppd/boomaga/boomaga.ppd -o printer-is-shared=no -o PageSize=$size || :
 			# 4) Enable the queue.
 			echo | cupsenable -h /run/cups/cups.sock $queue 2>/dev/null || :
 			echo | cupsaccept -h /run/cups/cups.sock $queue 2>/dev/null || :
