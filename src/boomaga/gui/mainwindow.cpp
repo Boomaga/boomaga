@@ -145,6 +145,11 @@ MainWindow::MainWindow(QWidget *parent):
     connect(ui->doubleSidedCbx, SIGNAL(clicked(bool)),
             project, SLOT(setDoubleSided(bool)));
 
+    ui->scaleSpin->setRange(Project::MinScale, Project::MaxScale);
+    ui->scaleSpin->setValue(project->scale());
+    connect(ui->scaleSpin, SIGNAL(valueChanged(int)),
+            project, SLOT(setScale(int)));
+
     connect(ui->jobsView, SIGNAL(pageSelected(int)),
             project, SLOT(setCurrentPage(int)));
 
@@ -302,6 +307,7 @@ void MainWindow::loadSettings()
         project->setLayout(mAvailableLayouts.at(0));
 
     project->setDoubleSided(settings->value(Settings::DoubleSided).toBool());
+    project->setScale(settings->value(Settings::Scale).toInt());
 
     ui->jobsView->setIconSize(settings->value(Settings::MainWindow_PageListIconSize).toInt());
     ui->subBookletView->setIconSize(settings->value(Settings::MainWindow_PageListIconSize).toInt());
@@ -324,6 +330,7 @@ void MainWindow::saveSettings()
 
     settings->setValue(Settings::Layout, project->layout()->id());
     settings->setValue(Settings::DoubleSided, project->doubleSided());
+    settings->setValue(Settings::Scale, project->scale());
 
 
     if (project->printer() != Printer::nullPrinter())

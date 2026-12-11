@@ -652,6 +652,20 @@ Are you sure you want to overwrite it?</source>
         <comment>&apos;Undo deletion&apos; menu item, (%1 - is a job number, %2 - is a job title, %3 - is a page number in this job</comment>
         <translation>%1 %2: Σελίδα %3</translation>
     </message>
+    <message>
+        <source>Scale:</source>
+        <comment>MainForm::Scale label</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scale of the pages. 100% fits the page into the printable area.</source>
+        <comment>MainForm::Scale spinbox tooltip</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> %</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>PostScriptFile</name>
