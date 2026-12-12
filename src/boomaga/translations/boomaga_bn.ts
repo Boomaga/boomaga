@@ -5,7 +5,7 @@
     <name>AboutDialog</name>
     <message>
         <source> About Boomaga</source>
-        <translation type="unfinished"></translation>
+        <translation> বুমাগা সম্পর্কে জানুন</translation>
     </message>
     <message>
         <source>About</source>
