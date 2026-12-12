@@ -1,3 +1,9 @@
+boomaga (3.9.9-1) resolute; urgency=medium
+
+  * Added page scale option
+
+ -- Archisman Panigrahi <apandada1@gmail.com>  Fri, 11 Dec 2026 20:03:25 -0500
+
 boomaga (3.9.3-1) resolute; urgency=medium
 
   * fix landscape imposition
