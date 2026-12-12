@@ -188,6 +188,9 @@ TransformSpec LayoutNUp::transformSpec(const Sheet *sheet, int pageNumOnSheet, R
     spec.scale = qMin(colWidth  / pageSize.width(),
                       rowHeight / pageSize.height());
 
+    // User defined scale, 100% = the page fits into its cell.
+    spec.scale *= project->scale() / 100.0;
+
     QRectF placeRect;
     placeRect.setWidth( pageSize.width()  * spec.scale);
     placeRect.setHeight(pageSize.height() * spec.scale);

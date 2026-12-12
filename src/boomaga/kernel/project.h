@@ -102,6 +102,9 @@ class Project : public QObject
 {
     Q_OBJECT
 public:
+    static const int MinScale = 25;
+    static const int MaxScale = 200;
+
     enum PagesType
     {
         OddPages,
@@ -135,6 +138,7 @@ public:
 
     const Layout *layout() const { return mLayout; }
     bool doubleSided() const;
+    int scale() const { return mScale; }
 
     Printer *printer() const { return mPrinter; }
     void setPrinterProfile(Printer *printer, int profile, bool update = true);
@@ -194,6 +198,7 @@ public slots:
     void moveJob(int from, int to);
     void setLayout(const Layout *layout);
     void setDoubleSided(bool value);
+    void setScale(int percent);
     void update();
 
 
@@ -232,6 +237,7 @@ private:
     Printer mNullPrinter;
     Printer *mPrinter;
     bool mDoubleSided;
+    int mScale; // User page scale in percent, 100 = fit to cell.
 
     MetaData mMetaData;
     Rotation mRotation;

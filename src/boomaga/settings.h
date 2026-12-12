@@ -40,6 +40,7 @@ public:
         Layout,
         Printer,
         DoubleSided,
+        Scale,
 
         SaveDir,
         SubBookletsEnabled,

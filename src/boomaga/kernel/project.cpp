@@ -88,6 +88,7 @@ Project::Project(QObject *parent) :
     mNullPrinter("Fake"),
     mPrinter(&mNullPrinter),
     mDoubleSided(true),
+    mScale(100),
     mRotation(NoRotate)
 {
 }
@@ -838,6 +839,24 @@ void Project::setDoubleSided(bool value)
 {
     mDoubleSided = value;
     emit changed();
+}
+
+
+/************************************************
+ * Sets the user page scale in percent. 100 means the page fits
+ * into its cell inside the printer margins (the default behaviour).
+ * The value is clamped to MinScale..MaxScale. Sheets are rebuilt
+ * only when the value really changes.
+ ************************************************/
+void Project::setScale(int percent)
+{
+    percent = qBound(MinScale, percent, MaxScale);
+    if (percent == mScale)
+        return;
+
+    mScale = percent;
+    if (mLayout)
+        update();
 }
 
 

@@ -651,6 +651,20 @@ Are you sure you want to overwrite it?</source>
         <extracomment>menu action tooltip</extracomment>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Scale:</source>
+        <comment>MainForm::Scale label</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scale of the pages. 100% fits the page into the printable area.</source>
+        <comment>MainForm::Scale spinbox tooltip</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> %</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>PostScriptFile</name>
