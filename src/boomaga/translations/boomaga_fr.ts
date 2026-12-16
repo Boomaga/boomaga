@@ -45,15 +45,15 @@
     </message>
     <message>
         <source>Boomaga is developed by the &lt;a %1&gt;Boomaga Team&lt;/a&gt; and &lt;a %2&gt;contributors&lt;/a&gt; on GitHub.</source>
-        <translation type="unfinished"></translation>
+        <translation>Boomaga est développé par l&apos;&lt;a %1&gt;équipe Boomaga&lt;/a&gt; et des &lt;a %2&gt;contributeurs&lt;/a&gt; sur GitHub.</translation>
     </message>
     <message>
         <source>Contributors:</source>
-        <translation type="unfinished"></translation>
+        <translation>Contributeurs&#xa0;:</translation>
     </message>
     <message>
         <source>If you are interested in working with our development team, create a new issue on GitHub to &lt;a %1&gt;join us&lt;/a&gt;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Si vous souhaitez travailler avec notre équipe de développement, créez un nouveau ticket sur GitHub pour &lt;a %1&gt;nous rejoindre&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>Special thanks to:</source>
@@ -113,17 +113,17 @@
     <message>
         <source>Check now</source>
         <extracomment>Buuton title for check updates </extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Vérifier maintenant</translation>
     </message>
     <message>
         <source>Last check was %1</source>
         <comment>Information about last update</comment>
-        <translation type="unfinished"></translation>
+        <translation>Dernière vérification&#xa0;: %1</translation>
     </message>
     <message>
         <source>Never checked</source>
         <comment>Information about last update</comment>
-        <translation type="unfinished"></translation>
+        <translation>Jamais vérifié</translation>
     </message>
     <message>
         <source>Select directory for saved jobs.</source>
@@ -310,51 +310,51 @@ Are you sure you want to overwrite it?</source>
     </message>
     <message>
         <source>Rotate left</source>
-        <translation type="unfinished"></translation>
+        <translation>Pivoter à gauche</translation>
     </message>
     <message>
         <source>Rotate the current page to the left</source>
-        <translation type="unfinished"></translation>
+        <translation>Faire pivoter la page actuelle vers la gauche</translation>
     </message>
     <message>
         <source>Rotate right</source>
-        <translation type="unfinished"></translation>
+        <translation>Pivoter à droite</translation>
     </message>
     <message>
         <source>Rotate the current page to the right</source>
-        <translation type="unfinished"></translation>
+        <translation>Faire pivoter la page actuelle vers la droite</translation>
     </message>
     <message>
         <source>Blank before</source>
-        <translation type="unfinished"></translation>
+        <translation>Page blanche avant</translation>
     </message>
     <message>
         <source>Insert a blank page before the current page</source>
-        <translation type="unfinished"></translation>
+        <translation>Insérer une page blanche avant la page actuelle</translation>
     </message>
     <message>
         <source>Blank after</source>
-        <translation type="unfinished"></translation>
+        <translation>Page blanche après</translation>
     </message>
     <message>
         <source>Insert a blank page after the current page</source>
-        <translation type="unfinished"></translation>
+        <translation>Insérer une page blanche après la page actuelle</translation>
     </message>
     <message>
         <source>Delete page</source>
-        <translation type="unfinished"></translation>
+        <translation>Supprimer la page</translation>
     </message>
     <message>
         <source>Delete the current page</source>
-        <translation type="unfinished"></translation>
+        <translation>Supprimer la page actuelle</translation>
     </message>
     <message>
         <source>Restore the most recently deleted page</source>
-        <translation type="unfinished"></translation>
+        <translation>Restaurer la dernière page supprimée</translation>
     </message>
     <message>
         <source>Add Boomaga as virtual printer</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajouter Boomaga comme imprimante virtuelle</translation>
     </message>
     <message>
         <source>About Boomaga</source>
@@ -363,12 +363,12 @@ Are you sure you want to overwrite it?</source>
     <message>
         <source>Check for Updates...</source>
         <extracomment>Menu action text</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Rechercher des mises à jour...</translation>
     </message>
     <message>
         <source>Check for Updates</source>
         <extracomment>menu action tooltip</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Rechercher des mises à jour</translation>
     </message>
     <message>
         <source>Boomaga</source>
@@ -424,29 +424,33 @@ Are you sure you want to overwrite it?</source>
         <source>This will run the following command in a terminal. sudo will ask for your password if authentication is required.
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>La commande suivante va être exécutée dans un terminal. sudo demandera votre mot de passe si une authentification est requise.
+
+%1</translation>
     </message>
     <message>
         <source>Run command</source>
-        <translation type="unfinished"></translation>
+        <translation>Exécuter la commande</translation>
     </message>
     <message>
         <source>Boomaga virtual printer added successfully.</source>
-        <translation type="unfinished"></translation>
+        <translation>Imprimante virtuelle Boomaga ajoutée avec succès.</translation>
     </message>
     <message>
         <source>Could not add the Boomaga virtual printer. See the error above. Exit code:</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossible d&apos;ajouter l&apos;imprimante virtuelle Boomaga. Voir l&apos;erreur ci-dessus. Code de sortie&#xa0;:</translation>
     </message>
     <message>
         <source>Press Enter to close this terminal.</source>
-        <translation type="unfinished"></translation>
+        <translation>Appuyez sur Entrée pour fermer ce terminal.</translation>
     </message>
     <message>
         <source>Could not open a terminal for sudo authentication. Run this command in a terminal:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossible d&apos;ouvrir un terminal pour l&apos;authentification sudo. Exécutez cette commande dans un terminal&#xa0;:
+
+%1</translation>
     </message>
     <message>
         <source>Insert blank page after this page</source>
@@ -625,7 +629,7 @@ Are you sure you want to overwrite it?</source>
     <message>
         <source>&amp;Preferences...</source>
         <extracomment>menu action text</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Préférences...</translation>
     </message>
     <message>
         <source>&amp;Export to PDF...</source>
@@ -655,16 +659,16 @@ Are you sure you want to overwrite it?</source>
     <message>
         <source>Scale:</source>
         <comment>MainForm::Scale label</comment>
-        <translation type="unfinished"></translation>
+        <translation>Échelle&#xa0;:</translation>
     </message>
     <message>
         <source>Scale of the pages. 100% fits the page into the printable area.</source>
         <comment>MainForm::Scale spinbox tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Échelle des pages. 100 % ajuste la page à la zone imprimable.</translation>
     </message>
     <message>
         <source> %</source>
-        <translation type="unfinished"></translation>
+        <translation> %</translation>
     </message>
 </context>
 <context>
