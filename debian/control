@@ -22,7 +22,7 @@ Vcs-Browser: https://gitlab.com/perezmeyer/debian-package-boomaga
 
 Package: boomaga
 Architecture: any
-Depends: cups, ${misc:Depends}, ${shlibs:Depends}
+Depends: cups, cups-bsd, ${misc:Depends}, ${shlibs:Depends}
 Description: virtual printer for viewing a document before printing
  Boomaga (BOOklet MAnager) is a virtual printer for viewing a document before
  printing it out using the physical printer.
