@@ -60,6 +60,7 @@
 #include <QInputDialog>
 #include <QDateTime>
 #include <QMenu>
+#include <QScrollBar>
 
 
 /************************************************
@@ -85,6 +86,9 @@ MainWindow::MainWindow(QWidget *parent):
     ui->pagesViewTab->setTabPosition(QTabWidget::North);
     ui->splitter->setStyleSheet("::handle{ border-right: 1px solid #b6b6b6;}");
 #endif
+
+    ui->scaleSpin->installEventFilter(this);
+    ui->printersCombo->installEventFilter(this);
 
     initStatusBar();
     initActions();
@@ -228,6 +232,11 @@ void MainWindow::fillPrintersCombo()
     }
 
     ui->printersCombo->setUpdatesEnabled(true);
+
+    // There is no horizontal scroll bar, so keep the panel wide enough.
+    ui->optionsPanel->setMinimumWidth(ui->optionsContents->minimumSizeHint().width() +
+                                      ui->optionsPanel->verticalScrollBar()->sizeHint().width());
+
     updateWidgets();
 }
 
@@ -268,6 +277,24 @@ void MainWindow::dropEvent(QDropEvent *event)
         files << url.toLocalFile();
 
     project->load(files);
+}
+
+
+/************************************************
+ While the options panel is scrollable, the wheel scrolls it
+ instead of changing the scale or the printer.
+ ************************************************/
+bool MainWindow::eventFilter(QObject *object, QEvent *event)
+{
+    if (event->type() == QEvent::Wheel &&
+        (object == ui->scaleSpin || object == ui->printersCombo) &&
+        ui->optionsPanel->verticalScrollBar()->maximum() > 0)
+    {
+        event->ignore();
+        return true;
+    }
+
+    return QMainWindow::eventFilter(object, event);
 }
 
 
