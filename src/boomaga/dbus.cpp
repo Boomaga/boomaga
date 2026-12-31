@@ -42,8 +42,10 @@ using namespace std;
 BoomagaDbus::BoomagaDbus(const QString &serviceName, const QString &dbusPath):
     QObject()
 {
-    QDBusConnection::sessionBus().registerService(serviceName);
+    // The object must exist before the name is acquired: a D-Bus activated
+    // instance receives the pending call as soon as it owns the name.
     QDBusConnection::sessionBus().registerObject(dbusPath, this, QDBusConnection::ExportAllSlots);
+    QDBusConnection::sessionBus().registerService(serviceName);
 }
 
 
@@ -105,7 +107,7 @@ static bool doRunBoomaga(const QString &dbusAddress, const QList<QVariant> &args
     }
 
     QDBusMessage msg = QDBusMessage::createMethodCall(
-                "org.boomaga",
+                DBUS_SERVICE_NAME,
                 "/boomaga",
                 "org.boomaga",
                 "add");

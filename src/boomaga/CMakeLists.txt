@@ -253,25 +253,31 @@ else()
     install(FILES ${QM_FILES} DESTINATION ${TRANSLATIONS_DIR})
 
     configure_file(${CMAKE_CURRENT_SOURCE_DIR}/org.boomaga.service
-                   ${CMAKE_CURRENT_BINARY_DIR}/org.boomaga.service
+                   ${CMAKE_CURRENT_BINARY_DIR}/${DBUS_SERVICE_NAME}.service
                    @ONLY)
 
     include(cmake/CreateDesktopFile.cmake)
-    CREATE_DESKTOP_FILE(misc/boomaga.desktop.in ${CMAKE_CURRENT_BINARY_DIR}/boomaga.desktop translations/*.desktop)
+    CREATE_DESKTOP_FILE(misc/boomaga.desktop.in ${CMAKE_CURRENT_BINARY_DIR}/${APP_ID}.desktop translations/*.desktop)
 
-    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.boomaga.service DESTINATION ${DBUS_SERVICE_DIR})
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${DBUS_SERVICE_NAME}.service DESTINATION ${DBUS_SERVICE_DIR})
 
 
-    install(FILES   misc/images/mainicon/boomaga-16x16.png   DESTINATION "share/icons/hicolor/16x16/apps"   RENAME "boomaga.png")
-    install(FILES   misc/images/mainicon/boomaga-32x32.png   DESTINATION "share/icons/hicolor/32x32/apps"   RENAME "boomaga.png")
-    install(FILES   misc/images/mainicon/boomaga-48x48.png   DESTINATION "share/icons/hicolor/48x48/apps"   RENAME "boomaga.png")
-    install(FILES   misc/images/mainicon/boomaga-64x64.png   DESTINATION "share/icons/hicolor/64x64/apps"   RENAME "boomaga.png")
-    install(FILES   misc/images/mainicon/boomaga-128x128.png DESTINATION "share/icons/hicolor/128x128/apps" RENAME "boomaga.png")
-    install(FILES   misc/images/mainicon/boomaga-256x256.png DESTINATION "share/icons/hicolor/256x256/apps" RENAME "boomaga.png")
-    install(FILES   misc/images/mainicon/boomaga-512x512.png DESTINATION "share/icons/hicolor/512x512/apps" RENAME "boomaga.png")
+    install(FILES   misc/images/mainicon/boomaga-16x16.png   DESTINATION "share/icons/hicolor/16x16/apps"   RENAME "${APP_ID}.png")
+    install(FILES   misc/images/mainicon/boomaga-32x32.png   DESTINATION "share/icons/hicolor/32x32/apps"   RENAME "${APP_ID}.png")
+    install(FILES   misc/images/mainicon/boomaga-48x48.png   DESTINATION "share/icons/hicolor/48x48/apps"   RENAME "${APP_ID}.png")
+    install(FILES   misc/images/mainicon/boomaga-64x64.png   DESTINATION "share/icons/hicolor/64x64/apps"   RENAME "${APP_ID}.png")
+    install(FILES   misc/images/mainicon/boomaga-128x128.png DESTINATION "share/icons/hicolor/128x128/apps" RENAME "${APP_ID}.png")
+    install(FILES   misc/images/mainicon/boomaga-256x256.png DESTINATION "share/icons/hicolor/256x256/apps" RENAME "${APP_ID}.png")
+    install(FILES   misc/images/mainicon/boomaga-512x512.png DESTINATION "share/icons/hicolor/512x512/apps" RENAME "${APP_ID}.png")
 
-    install(FILES   ${CMAKE_CURRENT_BINARY_DIR}/boomaga.desktop DESTINATION "share/applications")
-    install(FILES   misc/boomaga.xml        DESTINATION "share/mime/packages")
+    install(FILES   ${CMAKE_CURRENT_BINARY_DIR}/${APP_ID}.desktop DESTINATION "share/applications")
+
+    configure_file(misc/${FLATHUB_APP_ID}.metainfo.xml.in
+                   ${CMAKE_CURRENT_BINARY_DIR}/${FLATHUB_APP_ID}.metainfo.xml
+                   @ONLY)
+    install(FILES   ${CMAKE_CURRENT_BINARY_DIR}/${FLATHUB_APP_ID}.metainfo.xml DESTINATION "share/metainfo")
+
+    install(FILES   misc/boomaga.xml        DESTINATION "share/mime/packages" RENAME "${APP_ID}.xml")
     install(FILES   misc/boomaga.1.gz       DESTINATION share/man/man1)
     # Linux + BSD *****************************************
 endif()

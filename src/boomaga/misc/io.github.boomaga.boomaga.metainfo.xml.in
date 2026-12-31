@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>@FLATHUB_APP_ID@</id>
+  <name>Boomaga</name>
+  <summary>Preview documents and print them as booklets</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LGPL-2.1-or-later AND GPL-2.0-only</project_license>
+
+  <developer id="io.github.boomaga">
+    <name>Boomaga team</name>
+  </developer>
+
+  <description>
+    <p>Boomaga (BOOklet MAnager) lets you view and rearrange documents before sending them to a physical printer.</p>
+    <ul>
+      <li>Put several documents together and print them as one</li>
+      <li>Print 1, 2, 4 or 8 pages per sheet, or a booklet</li>
+      <li>Rotate, delete and insert pages</li>
+      <li>Print on both sides, even if the printer does not support duplex printing</li>
+      <li>Export the result as a PDF file</li>
+    </ul>
+    <p>Boomaga can also act as a virtual printer, so that you can print to it from any other application. In the Flatpak version, a CUPS backend has to be installed on the host for this. Select "Add Boomaga as virtual printer" in the Help menu to see the required command.</p>
+  </description>
+
+  <launchable type="desktop-id">@APP_ID@.desktop</launchable>
+  <provides>
+    <binary>boomaga</binary>
+  </provides>
+
+  <url type="homepage">https://www.boomaga.org/</url>
+  <url type="bugtracker">https://github.com/Boomaga/boomaga/issues</url>
+  <url type="vcs-browser">https://github.com/Boomaga/boomaga</url>
+  <url type="translate">https://hosted.weblate.org/engage/boomaga/</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Booklet preview</caption>
+      <image>https://raw.githubusercontent.com/Boomaga/boomaga/master/flatpak/screenshots/booklet.png</image>
+    </screenshot>
+  </screenshots>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#c3caf0</color>
+    <color type="primary" scheme_preference="dark">#2b3569</color>
+  </branding>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="4.0.0" date="2026-12-31">
+      <url type="details">https://github.com/Boomaga/boomaga/releases/tag/v4.0.0</url>
+      <description>
+        <ul>
+          <li>Support for small screens</li>
+          <li>Page scale option in the layout panel</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

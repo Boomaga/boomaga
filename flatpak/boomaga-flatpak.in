@@ -1,0 +1,93 @@
+#!/bin/sh
+# CUPS backend for the Boomaga Flatpak. It is installed on the host by
+# setup-printer.sh and passes print jobs to the sandboxed application.
+#
+# Copyright: 2026 Boomaga team https://github.com/Boomaga
+# License: LGPL-2.1-or-later
+#
+# https://www.cups.org/doc/api-filter.html
+
+APP_ID="@APP_ID@"
+
+# Exit codes from cups/backend.h. After an error the job is cancelled, because
+# CUPS_BACKEND_FAILED could stop the whole queue.
+CUPS_BACKEND_FAILED=1
+CUPS_BACKEND_CANCEL=5
+
+if [ $# -eq 0 ]; then
+    echo 'file @CUPS_BACKEND_URI@ "@CUPS_BACKEND_MODEL@" "@CUPS_BACKEND_INFO@ (Flatpak)" "MFG:@CUPS_BACKEND_MANUFACTURER@;CMD:PJL,PDF;MDL:@CUPS_BACKEND_MODEL@;CLS:PRINTER;DES:@CUPS_BACKEND_DESCRIPTION@;DRV:DPDF,R1,M0;"'
+    exit 0
+fi
+
+if [ $# -lt 5 ]; then
+    echo "Usage: boomaga-flatpak job-id user title copies options [file]" >&2
+    exit $CUPS_BACKEND_FAILED
+fi
+
+fail() {
+    echo "ERROR: [Boomaga backend] $1" >&2
+    exit $CUPS_BACKEND_CANCEL
+}
+
+# Percent-encode every byte
+escape() {
+    printf '%s' "$1" | od -An -v -tx1 | tr -d ' \n' | sed 's/../%&/g'
+}
+
+# The backend is started by root, but everything in the user's home directory
+# and session has to be done with the user's privileges.
+as_user() {
+    if [ "$(id -u)" -eq 0 ]; then
+        runuser -u "$user" -- "$@"
+    else
+        "$@"
+    fi
+}
+
+job=$(printf '%s' "$1" | tr -cd '0-9')
+user=$2
+title=$3
+copies=$(printf '%s' "$4" | tr -cd '0-9')
+options=$5
+
+uid=$(id -u -- "$user" 2>/dev/null) || fail "Can't get uid for user $user"
+home=$(getent passwd "$uid" | cut -d: -f6)
+[ -d "$home" ] || fail "Can't find the home directory of user $user"
+
+bus="/run/user/$uid/bus"
+[ -S "$bus" ] || fail "User $user has no D-Bus session ($bus)"
+
+if [ $# -gt 5 ]; then
+    [ -r "$6" ] || fail "Can't read job file $6"
+    exec < "$6"
+fi
+
+# The cache directory of the application has the same path inside the sandbox.
+dir="$home/.var/app/$APP_ID/cache"
+file="$dir/in_$job.cboo.@AUTOREMOVE_EXT@"
+
+{
+    printf '\033CUPS_BOOMAGA\n'
+    printf 'JOB=%s\n'     "$job"
+    printf 'USER=%s\n'    "$(escape "$user")"
+    printf 'TITLE=%s\n'   "$(escape "$title")"
+    printf 'COUNT=%s\n'   "${copies:-1}"
+    printf 'OPTIONS=%s\n' "$(escape "$options")"
+    printf 'CUPS_BOOMAGA_DATA\n'
+    cat
+} | as_user sh -c 'umask 077; mkdir -p "$1" && cat > "$2"' sh "$dir" "$file" ||
+    fail "Can't create job file $file"
+
+# Starts the application if it isn't running
+if command -v dbus-send >/dev/null; then
+    as_user dbus-send --bus="unix:path=$bus" --print-reply --reply-timeout=60000 \
+        --dest="$APP_ID" /boomaga org.boomaga.add "string:$file" >/dev/null
+else
+    as_user gdbus call --address "unix:path=$bus" --timeout 60 \
+        --dest "$APP_ID" --object-path /boomaga --method org.boomaga.add "$file" >/dev/null
+fi || {
+    as_user unlink "${file:?}"
+    fail "Can't start $APP_ID via D-Bus"
+}
+
+exit 0

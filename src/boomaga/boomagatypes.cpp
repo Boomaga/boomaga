@@ -27,6 +27,7 @@
 #include <QDebug>
 #include <QDir>
 #include <QStandardPaths>
+#include <QStorageInfo>
 #include <QUuid>
 
 /************************************************
@@ -162,6 +163,24 @@ QString boomagaChacheDir()
     QString res = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation);
     res = expandHomeDir(res);
     return res;
+}
+
+
+/************************************************
+ *
+ ************************************************/
+bool isSandboxPrivatePath(const QString &path)
+{
+    static const bool sandboxed = QFileInfo::exists("/.flatpak-info");
+    if (!sandboxed)
+        return false;
+
+    // Directories which aren't shared with the host are on a tmpfs.
+    QFileInfo fi(path);
+    while (!fi.exists() && !fi.isRoot())
+        fi.setFile(fi.absolutePath());
+
+    return QStorageInfo(fi.absoluteFilePath()).fileSystemType() == "tmpfs";
 }
 
 
