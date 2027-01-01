@@ -1,0 +1,22 @@
+Boomaga
+https://github.com/Boomaga/boomaga
+
+Copyright (C) 2012-2026 Boomaga team
+
+Boomaga is licensed under the GNU Lesser General Public License, version 2.1 or
+later (LGPL-2.1-or-later), except for the files listed below. The full texts of
+the licenses are in the 'LICENSE' (LGPL) and 'GPL' files.
+
+GNU General Public License, version 2 or later (GPL-2.0-or-later):
+  src/backend/cups_backend/boomaga.ppd    based on OpenPrinting cups-filters
+  debian/postinst, debian/postrm          based on cups-pdf
+
+Other licenses:
+  src/boomaga/updater/FindSparkle.cmake   BSD
+  src/boomaga/cmake/Findsnappy.cmake      Apache-2.0
+  src/boomaga/misc/images/mainicon/       Flaticon, see AUTHORS.md there
+  src/boomaga/misc/images/icons/          Icons8, CC BY-ND 3.0, see AUTHORS.md there
+
+Boomaga uses the Poppler library, which is licensed under the GPL, version 2
+or 3. Therefore, compiled versions of Boomaga have to be distributed under the
+terms of the GPL.

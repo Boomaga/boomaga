@@ -56,8 +56,7 @@ Boomaga makes it possible to:
 See [Features](Features.md) for a detailed description of document assembly, page layouts,
 booklet and duplex printing, printer profiles, saved projects, and PDF export.
 
-Boomaga is an open source project distributed under the GPLv2 license (some files are distributed
-under the LGPLv2+ license). It would be more convenient to install the program from the package for your
+Boomaga is an open source project, see [License](#license). It would be more convenient to install the program from the package for your
 distribution; you can access the list of the packages at [our site](https://github.com/Boomaga/boomaga); installation guide for Ubuntu-based distros is avabilable [here](https://github.com/Boomaga/boomaga/wiki/How-to-Install-Boomaga-in-LinuxMint-or-Ubuntu). You can also build the program from the sources; you can download the sources of the latest stable version [here](https://github.com/Boomaga/boomaga/archive/master.zip). 
 The version for developers is available on our page at [GitHub](https://github.com/Boomaga/boomaga).
 
@@ -178,3 +177,10 @@ sudo lpadmin -p Boomaga -E \
 
 CUPS may warn that printer drivers are deprecated. The warning is expected because Boomaga currently
 uses a PPD-based virtual printer.
+
+
+License
+=======
+
+Boomaga is licensed under the [GNU Lesser General Public License, version 2.1 or later](LICENSE).
+A few files have a different license, see [NOTICE](NOTICE).

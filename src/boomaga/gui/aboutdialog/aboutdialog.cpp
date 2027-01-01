@@ -116,10 +116,7 @@ QString AboutDialog::aboutText() const
                 tr("Copyright: %1-%2 %3").arg("2012", QDate::currentDate().toString("yyyy"), "Boomaga team"),
 
                 tr("Homepage: %1").arg("<a href='http://boomaga.github.io'>http://boomaga.github.io</a>"),
-                tr("License: %1").arg("<a href='http://www.gnu.org/licenses/gpl-2.0.html'>GNU General Public License version 2</a>"
-                                      "and partly under the "
-                                      "<a href='http://www.gnu.org/licenses/lgpl-2.1.html'>GNU Lesser General Public License version 2.1 or later</a> "
-                                      )
+                tr("License: %1").arg("<a href='https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html'>GNU Lesser General Public License version 2.1 or later</a>")
                 );
 }
 
@@ -166,6 +163,7 @@ QString AboutDialog::thanksText() const
                 "%1"
                 "<ul>"
                 "<li>CUPS project (http://www.cups.org)</li>"
+                "<li>Poppler (https://poppler.freedesktop.org) - PDF rendering library, licensed under the GPL</li>"
                 "<li>FlatIcon (https://www.flaticon.com) - main icon for application</li>"
                 "<li>Icons8 (https://icons8.com/) - icons for application</li>"
                 "</ul>"
