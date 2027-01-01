@@ -47,10 +47,10 @@
   <content_rating type="oars-1.1"/>
 
 
-  <requires>
+  <recommends>
     <control>keyboard</control>
     <control>pointing</control>
-  </requires>
+  </recommends>
 
   <releases>
     <release version="4.0.1" date="2026-01-01">
