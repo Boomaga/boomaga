@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>@FLATHUB_APP_ID@</id>
+  <id>io.github.boomaga.boomaga</id>
   <name>Boomaga</name>
-  <summary>Preview documents and print them as booklets</summary>
+  <summary>Preview and rearrange documents before sending them to printer</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>LGPL-2.1-or-later AND GPL-2.0-or-later</project_license>
 
