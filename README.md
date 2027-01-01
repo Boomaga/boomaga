@@ -183,4 +183,4 @@ License
 =======
 
 Boomaga is licensed under the [GNU Lesser General Public License, version 2.1 or later](LICENSE).
-A few files have a different license, see [COPYING](COPYING).
+A few files have a different license, see [NOTICE](NOTICE).
