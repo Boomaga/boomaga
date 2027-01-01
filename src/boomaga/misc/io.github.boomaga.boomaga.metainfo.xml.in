@@ -47,6 +47,14 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="4.0.1" date="2026-12-31">
+      <url type="details">https://github.com/Boomaga/boomaga/releases/tag/v4.0.1</url>
+      <description>
+        <ul>
+          <li>Boomaga can be built as a Flatpak</li>
+        </ul>
+      </description>
+    </release>
     <release version="4.0.0" date="2026-12-31">
       <url type="details">https://github.com/Boomaga/boomaga/releases/tag/v4.0.0</url>
       <description>
