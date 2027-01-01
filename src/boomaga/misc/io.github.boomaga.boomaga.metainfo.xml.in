@@ -4,7 +4,7 @@
   <name>Boomaga</name>
   <summary>Preview documents and print them as booklets</summary>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>LGPL-2.1-or-later AND GPL-2.0-only</project_license>
+  <project_license>LGPL-2.1-or-later AND GPL-2.0-or-later</project_license>
 
   <developer id="io.github.boomaga">
     <name>Boomaga team</name>
