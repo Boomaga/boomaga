@@ -56,6 +56,7 @@
 #include <QTimer>
 #include <QKeyEvent>
 #include <QFileDialog>
+#include <QClipboard>
 #include <QMimeData>
 #include <QInputDialog>
 #include <QDateTime>
@@ -74,7 +75,7 @@ MainWindow::MainWindow(QWidget *parent):
     this->setContextMenuPolicy(Qt::NoContextMenu);
     qApp->setAttribute(Qt::AA_DontShowIconsInMenus, true);
 
-    setWindowIcon(loadMainIcon("boomaga"));
+    setWindowIcon(loadMainIcon(APP_ID));
     setWindowTitle(tr("Boomaga"));
 
     setStyleSheet("QListView::item { padding: 2px;}");
@@ -911,6 +912,26 @@ void MainWindow::showAboutDialog()
 void MainWindow::addVirtualPrinter()
 {
     const QString title = tr("Add Boomaga as virtual printer");
+
+#ifdef FLATPAK
+    // The CUPS backend has to be installed on the host by root, which is
+    // impossible from the sandbox. So the user has to run the setup script.
+    const QString setupCommand = QStringLiteral(
+                "sudo sh \"$(flatpak info --show-location " APP_ID ")"
+                "/files/share/boomaga/host/setup-printer.sh\"");
+
+    QMessageBox dialog(QMessageBox::Information, title,
+                       tr("To print from other applications to Boomaga, run the following command "
+                          "in a terminal. This has to be done only once.\n\n%1")
+                       .arg(setupCommand),
+                       QMessageBox::Close, this);
+    dialog.setTextFormat(Qt::PlainText);
+    dialog.setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
+    QPushButton *copyBtn = dialog.addButton(tr("Copy command"), QMessageBox::ActionRole);
+    dialog.exec();
+    if (dialog.clickedButton() == copyBtn)
+        QApplication::clipboard()->setText(setupCommand);
+#else
     const QString command = QStringLiteral(
                 "sudo lpadmin -p Boomaga -E -v boomaga:/ "
                 "-P /usr/share/ppd/boomaga/boomaga.ppd -o printer-is-shared=false");
@@ -968,6 +989,7 @@ void MainWindow::addVirtualPrinter()
     QMessageBox::warning(this, title,
                          tr("Could not open a terminal for sudo authentication. "
                             "Run this command in a terminal:\n\n%1").arg(command));
+#endif
 }
 
 
@@ -1619,7 +1641,7 @@ void MainWindow::saveAuto()
 
     qDebug() << dir;
 
-    if (!QDir().mkpath(dir))
+    if (isSandboxPrivatePath(dir) || !QDir().mkpath(dir))
     {
         qWarning() << QString("Can't create autosave directory '%1'").arg(dir);
         QMessageBox::warning(this, tr("Auto saving"), tr("I can't create directory \"%1\"")

@@ -31,7 +31,7 @@ project(boomaga)
 
 set(MAJOR_VERSION 4)
 set(MINOR_VERSION 0)
-set(PATCH_VERSION 0)
+set(PATCH_VERSION 1)
 #set(BETA_VERSION beta5)
 set(FULL_VERSION ${MAJOR_VERSION}.${MINOR_VERSION}.${PATCH_VERSION})
 if (BETA_VERSION)
@@ -108,6 +108,25 @@ endif()
 
 
 ###########################################################
+# Flatpak: the sandboxed application may only export files and own
+# D-Bus names which are prefixed with its application ID. The CUPS queue has
+# its own URI, so it can coexist with a natively installed Boomaga.
+option(FLATPAK "Build for Flatpak." OFF)
+
+set(FLATHUB_APP_ID "io.github.boomaga.boomaga")
+
+if (FLATPAK)
+  add_definitions(-DFLATPAK=1)
+  setByDefault(APP_ID            "${FLATHUB_APP_ID}")
+  setByDefault(DBUS_SERVICE_NAME "${FLATHUB_APP_ID}")
+  setByDefault(CUPS_BACKEND_URI  "boomaga-flatpak:/")
+else()
+  setByDefault(APP_ID            "boomaga")
+  setByDefault(DBUS_SERVICE_NAME "org.boomaga")
+endif()
+
+
+###########################################################
 
 setFirstUpper(CUPS_BACKEND_NAME "boomaga")
 
@@ -144,5 +163,8 @@ status_message(" ")
 add_subdirectory(src/backend)
 add_subdirectory(src/boomaga)
 add_subdirectory(selinux)
+if (FLATPAK)
+  add_subdirectory(flatpak)
+endif()
 
 show_status()

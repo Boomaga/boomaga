@@ -169,7 +169,9 @@ void Settings::init()
     setDefaultValue(Layout,   "1up");
     setDefaultValue(DoubleSided, true);
     setDefaultValue(Scale, 100);
+#ifndef FLATPAK
     setDefaultValue(ExportPDF_FileName, tr("~/Untitled.pdf"));
+#endif
     setDefaultValue(SaveDir, QDir::homePath());
     setDefaultValue(SubBookletsEnabled, true);
     setDefaultValue(SubBookletSize, 20);
@@ -183,6 +185,11 @@ void Settings::init()
     QString dir = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
     dir = shrinkHomeDir(dir);
     setDefaultValue(AutoSaveDir, QDir(dir).filePath("Boomaga files"));
+
+#ifdef FLATPAK
+    // The home directory isn't accessible from the sandbox
+    setDefaultValue(ExportPDF_FileName, QDir(dir).filePath("Untitled.pdf"));
+#endif
 
 }
 

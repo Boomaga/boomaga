@@ -26,13 +26,28 @@ fi
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 cmake_file="$repo_root/CMakeLists.txt"
 changelog_file="$repo_root/debian/changelog"
+metainfo_file="$repo_root/src/boomaga/misc/io.github.boomaga.boomaga.metainfo.xml.in"
 
-for file in "$cmake_file" "$changelog_file"; do
+for file in "$cmake_file" "$changelog_file" "$metainfo_file"; do
     [[ -f $file ]] || {
         printf 'Unable to find %s\n' "$file" >&2
         exit 1
     }
 done
+
+# AppStream sorts "4.1.0~beta1" before "4.1.0", but "4.1.0-beta1" after it.
+release_version="$major.$minor.$patch${beta:+~$beta}"
+release_tag="v$major.$minor.$patch${beta:+-$beta}"
+release_type=${beta:+development}
+
+grep -q '^  <releases>$' "$metainfo_file" || {
+    printf 'Unable to find the <releases> section in %s\n' "$metainfo_file" >&2
+    exit 1
+}
+if grep -qF "<release version=\"$release_version\"" "$metainfo_file"; then
+    printf 'Release %s already exists in %s\n' "$release_version" "$metainfo_file" >&2
+    exit 1
+fi
 
 if [[ -n $beta ]]; then
     beta_line="set(BETA_VERSION $beta)"
@@ -66,5 +81,29 @@ trap 'rm -f "$temporary_changelog"' EXIT
 } > "$temporary_changelog"
 mv "$temporary_changelog" "$changelog_file"
 
+# "@" is escaped too, because CMake expands @VAR@ in the metainfo template.
+RELEASE_VERSION=$release_version RELEASE_TAG=$release_tag RELEASE_TYPE=$release_type \
+RELEASE_DATE=$(date +%F) RELEASE_MESSAGE=$message \
+perl -0pi -e '
+    my $message = $ENV{RELEASE_MESSAGE};
+    $message =~ s/&/&amp;/g;
+    $message =~ s/</&lt;/g;
+    $message =~ s/>/&gt;/g;
+    $message =~ s/\@/&#64;/g;
+    my $type = $ENV{RELEASE_TYPE} ? qq( type="$ENV{RELEASE_TYPE}") : "";
+    my $release = <<"END";
+    <release version="$ENV{RELEASE_VERSION}"$type date="$ENV{RELEASE_DATE}">
+      <url type="details">https://github.com/Boomaga/boomaga/releases/tag/$ENV{RELEASE_TAG}</url>
+      <description translate="no">
+        <ul>
+          <li>$message</li>
+        </ul>
+      </description>
+    </release>
+END
+    s/^  <releases>\n/  <releases>\n$release/m;
+' "$metainfo_file"
+
 printf 'Updated Boomaga version to %s%s in %s\n' "$major.$minor.$patch" "${beta:+-$beta}" "$cmake_file"
 printf 'Added Debian changelog entry for %s in %s\n' "$version" "$changelog_file"
+printf 'Added AppStream release entry for %s in %s\n' "$release_version" "$metainfo_file"

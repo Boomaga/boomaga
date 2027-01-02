@@ -1,0 +1,63 @@
+#!/bin/sh
+# Adds or removes the virtual printer of the Boomaga Flatpak.
+# This script has to be run on the host by root:
+#
+#   sudo sh "$(flatpak info --show-location @APP_ID@)/files/share/boomaga/host/setup-printer.sh"
+#
+# Use the --remove option to remove the printer.
+#
+# Copyright: 2026 Boomaga team https://github.com/Boomaga
+# License: LGPL-2.1-or-later
+
+set -eu
+
+URI="@CUPS_BACKEND_URI@"
+BACKEND="boomaga-flatpak"
+HOST_DIR=$(dirname "$0")
+
+fail() {
+    echo "$1" >&2
+    exit 1
+}
+
+# Prints the names of the queues which use our backend
+our_queues() {
+    LC_ALL=C lpstat -v 2>/dev/null | sed -n "s|^device for \(.*\): $URI\$|\1|p"
+}
+
+[ "$(id -u)" -eq 0 ] || fail "This script has to be run by root."
+command -v lpadmin >/dev/null || fail "Can't find lpadmin. Please install CUPS."
+
+BACKEND_DIR=""
+for d in /usr/lib/cups/backend /usr/libexec/cups/backend; do
+    if [ -d "$d" ]; then
+        BACKEND_DIR=$d
+        break
+    fi
+done
+[ -n "$BACKEND_DIR" ] || fail "Can't find the CUPS backend directory. Please install CUPS."
+
+if [ "${1:-}" = "--remove" ]; then
+    for queue in $(our_queues); do
+        lpadmin -x "$queue"
+        echo "Printer $queue has been removed."
+    done
+    rm -f "${BACKEND_DIR:?}/${BACKEND:?}"
+    exit 0
+fi
+
+# CUPS runs backends as root only if they are accessible by root alone.
+install -o root -g root -m 0700 "$HOST_DIR/$BACKEND" "$BACKEND_DIR/$BACKEND" ||
+    fail "Can't install the CUPS backend to $BACKEND_DIR."
+
+queue=$(our_queues | head -n 1)
+if [ -z "$queue" ]; then
+    queue="Boomaga"
+    if LC_ALL=C lpstat -v "$queue" >/dev/null 2>&1; then
+        queue="Boomaga-Flatpak"
+    fi
+fi
+
+lpadmin -p "$queue" -E -v "$URI" -P "$HOST_DIR/boomaga.ppd" -o printer-is-shared=false
+
+echo "Printer $queue has been added."

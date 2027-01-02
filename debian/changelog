@@ -1,3 +1,9 @@
+boomaga (4.0.1-1) resolute; urgency=medium
+
+  * create flatpak package
+
+ -- Archisman Panigrahi <apandada1@gmail.com>  Fri, 1 Jan 2027 01:23:39 -0500
+
 boomaga (4.0.0-1) resolute; urgency=medium
 
   * Page scale options and small screen support

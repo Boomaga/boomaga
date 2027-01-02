@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.boomaga.boomaga</id>
+  <name>Boomaga</name>
+  <summary>Preview and rearrange documents before sending them to printer</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LGPL-2.1-or-later AND GPL-2.0-or-later</project_license>
+
+  <developer id="io.github.boomaga">
+    <name translate="no">Boomaga team</name>
+  </developer>
+
+  <description>
+    <p>Boomaga (BOOklet MAnager) lets you view and rearrange documents before sending them to a physical printer.</p>
+    <ul>
+      <li>Put several documents together and print them as one</li>
+      <li>Print 1, 2, 4 or 8 pages per sheet, or a booklet</li>
+      <li>Rotate, delete and insert pages</li>
+      <li>Print on both sides, even if the printer does not support duplex printing</li>
+      <li>Export the result as a PDF file</li>
+    </ul>
+    <p>Why you may need it:</p>
+    <ul>
+      <li>Think of all the times you were getting on paper something different than you expected. You may once have forgotten to give the number of pages in the print box, or a document from your office program did not fit the sheet. Boomaga lets you preview the document before actually printing it, to see what the final version will look like.</li>
+      <li>Let's say you wish to print out and read a few documents in peace and quiet. The conventional printout produces several A4 sheaves, which are awkward to read and store. Boomaga gets you one compact A5 booklet. It is more convenient to read than the A4 format, fits snugly into a bookshelf and takes much less paper.</li>
+    </ul>
+    <p>Boomaga can also act as a virtual printer, so that you can print to it from any other application. In the Flatpak version, a CUPS backend has to be installed on the host for this. Select "Add Boomaga as virtual printer" in the Help menu to see the required command.</p>
+  </description>
+
+  <launchable type="desktop-id">@APP_ID@.desktop</launchable>
+  <provides>
+    <binary>boomaga</binary>
+  </provides>
+
+  <url type="homepage">https://www.boomaga.org/</url>
+  <url type="bugtracker">https://github.com/Boomaga/boomaga/issues</url>
+  <url type="vcs-browser">https://github.com/Boomaga/boomaga</url>
+  <url type="translate">https://hosted.weblate.org/engage/boomaga/</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Booklet preview</caption>
+      <image>https://raw.githubusercontent.com/Boomaga/boomaga/master/flatpak/screenshots/booklet.png</image>
+    </screenshot>
+  </screenshots>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#c3caf0</color>
+    <color type="primary" scheme_preference="dark">#2b3569</color>
+  </branding>
+
+  <content_rating type="oars-1.1"/>
+
+
+  <recommends>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </recommends>
+
+  <releases>
+    <release version="4.0.1" date="2027-01-01">
+      <url type="details">https://github.com/Boomaga/boomaga/releases/tag/v4.0.1</url>
+      <description translate="no">
+        <ul>
+          <li>Boomaga can be built as a Flatpak</li>
+        </ul>
+      </description>
+    </release>
+    <release version="4.0.0" date="2026-12-31">
+      <url type="details">https://github.com/Boomaga/boomaga/releases/tag/v4.0.0</url>
+      <description translate="no">
+        <ul>
+          <li>Support for small screens</li>
+          <li>Page scale option in the layout panel</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

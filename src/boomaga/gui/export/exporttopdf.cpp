@@ -141,6 +141,16 @@ void ExportToPdf::accept()
 {
     QString fileName = expandHomeDir(outFileName());
 
+    if (isSandboxPrivatePath(QFileInfo(fileName).absolutePath()))
+    {
+        QMessageBox::warning(
+                    this,
+                    this->windowTitle(),
+                    tr("Boomaga has no access to the folder of \"%1\".\n"
+                       "Please choose the file with the file selection button.").arg(outFileName()));
+        return;
+    }
+
     if(QFileInfo(fileName).exists())
     {
         QMessageBox::StandardButton res = QMessageBox::warning(

@@ -72,7 +72,7 @@ Join the project there to help translate Boomaga or improve an existing translat
 <a href="https://hosted.weblate.org/engage/boomaga/"><img src="https://hosted.weblate.org/widget/boomaga/horizontal-auto.svg" alt="Translation status"></a>
 
 
-If you are sending a PR, after changing user-facing source strings, refresh the translation catalogs with:
+If you are sending a PR, after changing user-facing source strings or the AppStream metainfo, refresh the translation catalogs with:
 
 ```sh
 scripts/update-translations.sh

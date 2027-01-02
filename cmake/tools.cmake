@@ -15,7 +15,7 @@ macro(setByDefault VAR_NAME VAR_VALUE)
   if (NOT DEFINED ${VAR_NAME})
     set (${VAR_NAME} ${VAR_VALUE})
   endif()
-  add_definitions(-D${VAR_NAME}=\"${VAR_VALUE}\")
+  add_definitions(-D${VAR_NAME}=\"${${VAR_NAME}}\")
 endmacro()
 
 

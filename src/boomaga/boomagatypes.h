@@ -157,6 +157,11 @@ QString safeFileName(const QString &str);
 QString expandHomeDir(const QString &fileName);
 QString shrinkHomeDir(const QString &fileName);
 QString boomagaChacheDir();
+
+/// Returns true if the path exists only inside the Flatpak sandbox, so files
+/// written there would be lost when Boomaga is closed.
+bool isSandboxPrivatePath(const QString &path);
+
 QString appUUID();
 QString genTmpFileName(const QString &suffix);
 

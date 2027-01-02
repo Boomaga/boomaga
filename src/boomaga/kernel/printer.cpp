@@ -34,6 +34,7 @@
 #include <QDebug>
 #include <QDir>
 #include <QTemporaryFile>
+#include <QUuid>
 
 #define A4_HEIGHT_MM    297
 #define A4_HEIGHT_PT    842
@@ -461,7 +462,9 @@ QList<Printer*> Printer::availablePrinters()
         foreach (const QPrinterInfo &pi, piList)
         {
             Printer *printer = new Printer(pi.printerName());
-            if (printer->deviceUri() != CUPS_BACKEND_URI)
+            // Skip our own queues, both the native and the Flatpak one
+            if (!printer->deviceUri().startsWith("boomaga:") &&
+                !printer->deviceUri().startsWith("boomaga-flatpak:"))
                 *printers << printer;
             else
                 delete printer;
@@ -534,9 +537,10 @@ bool Printer::isSupportColor() const
 bool Printer::print(const QList<Sheet *> &sheets, const QString &jobName, bool doubleSided, int numCopies, bool collate) const
 {
 
-    QString file = QString("%1/.cache/boomaga_tmp_%2-print.pdf")
-                          .arg(QDir::homePath())
-                          .arg(QCoreApplication::applicationPid());
+    // PIDs aren't unique in a Flatpak sandbox, so use a UUID.
+    QString file = QString("%1/boomaga_tmp_%2-print.pdf")
+                          .arg(boomagaChacheDir())
+                          .arg(QUuid::createUuid().toString(QUuid::WithoutBraces));
 
     project->writeDocument(sheets, file);
 

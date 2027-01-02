@@ -55,24 +55,28 @@ if(APPLE)
 endif()
 
 
-install(FILES "${CMAKE_CURRENT_BINARY_DIR}/boomaga"
-  DESTINATION ${CUPS_BACKEND_DIR}
-  PERMISSIONS
-    OWNER_READ OWNER_WRITE OWNER_EXECUTE
-)
-
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/boomaga.ppd
                ${CMAKE_CURRENT_BINARY_DIR}/boomaga.ppd
                @ONLY)
 
 
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/boomaga.ppd
-  DESTINATION ${CUPS_PPD_DIR}
-  PERMISSIONS
-    OWNER_READ OWNER_WRITE
-    GROUP_READ
-    WORLD_READ
-)
+# A Flatpak cannot install files to the CUPS directories of the host. It has its
+# own backend and a copy of the PPD file, see the flatpak directory.
+if (NOT FLATPAK)
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/boomaga"
+      DESTINATION ${CUPS_BACKEND_DIR}
+      PERMISSIONS
+        OWNER_READ OWNER_WRITE OWNER_EXECUTE
+    )
+
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/boomaga.ppd
+      DESTINATION ${CUPS_PPD_DIR}
+      PERMISSIONS
+        OWNER_READ OWNER_WRITE
+        GROUP_READ
+        WORLD_READ
+    )
+endif()
 
 
 if (APPLE)

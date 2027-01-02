@@ -31,6 +31,9 @@
 #include "../common.h"
 
 #include <QApplication>
+#include <QIcon>
+#include <QPalette>
+#include <QUrl>
 #include <QTextStream>
 #include <QLocale>
 #include <QTranslator>
@@ -218,6 +221,13 @@ int main(int argc, char *argv[])
     readEnvFile();
 
     QApplication application(argc, argv);
+    QGuiApplication::setDesktopFileName(APP_ID);
+#ifdef FLATPAK
+    // The icon theme of the host may be missing in the sandbox, but Breeze is
+    // a part of the KDE runtime.
+    const bool darkTheme = QApplication::palette().color(QPalette::Window).lightness() < 128;
+    QIcon::setFallbackThemeName(darkTheme ? "breeze-dark" : "breeze");
+#endif
     QObject::connect(&application, &QCoreApplication::aboutToQuit,
                      &cleanup);
 
@@ -232,7 +242,7 @@ int main(int argc, char *argv[])
     application.installTranslator(&translator);
 
 
-    BoomagaDbus dbus("org.boomaga", "/boomaga");
+    BoomagaDbus dbus(DBUS_SERVICE_NAME, "/boomaga");
 
     MainWindow mainWindow;
     mainWindow.show();
@@ -247,7 +257,11 @@ int main(int argc, char *argv[])
     QStringList files;
     for (auto &f: args.files)
     {
-        files << QString::fromStdString(f);
+        // The desktop file uses %U, so launchers may pass file:// URLs
+        QString file = QString::fromStdString(f);
+        if (file.startsWith("file:"))
+            file = QUrl(file).toLocalFile();
+        files << file;
     }
 
     project->load(files);

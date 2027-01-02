@@ -1,6 +1,6 @@
 [Desktop Entry]
 Exec=boomaga %U
-Icon=boomaga
+Icon=@APP_ID@
 Terminal=false
 Type=Application
 StartupNotify=true

@@ -54,6 +54,7 @@ jobs:
             cmake \
             debhelper-compat \
             dpkg-dev \
+            gettext \
             libcups2-dev \
             libpoppler-cpp-dev \
             libpoppler-dev \
