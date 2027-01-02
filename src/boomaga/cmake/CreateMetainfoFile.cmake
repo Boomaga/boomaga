@@ -21,8 +21,9 @@ function(CREATE_METAINFO_FILE _IN_FILE _OUT_FILE _PO_DIR)
     set(linguas "")
     foreach(po_file ${po_files})
         get_filename_component(lang ${po_file} NAME_WE)
-        # msgfmt only knows the gettext spelling of the Latin script modifier.
-        string(REPLACE "@Latn" "@latin" lang "${lang}")
+        # msgfmt only knows the gettext spelling of the Latin script modifier,
+        # Weblate uses "uz_Latn".
+        string(REGEX REPLACE "[_@]Latn$" "@latin" lang "${lang}")
         configure_file(${po_file} ${work_dir}/${lang}.po COPYONLY)
         string(APPEND linguas "${lang}\n")
     endforeach()
