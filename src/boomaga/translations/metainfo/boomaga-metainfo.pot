@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Boomaga\n"
 "Report-Msgid-Bugs-To: https://github.com/Boomaga/boomaga/issues\n"
-"POT-Creation-Date: 2027-01-01 21:10-0500\n"
+"POT-Creation-Date: 2027-01-01 21:24-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -70,5 +70,18 @@ msgid ""
 "the Help menu to see the required command."
 msgstr ""
 
-msgid "Booklet preview"
+msgid "Main window (preview a document)"
+msgstr ""
+
+msgid "Fit eight pages on a single sheet to save paper"
+msgstr ""
+
+msgid "Printer settings"
+msgstr ""
+
+msgid "Export the result as a PDF file with its own title, author and keywords"
+msgstr ""
+
+msgid ""
+"Preferences: Split long documents into sub-booklets and switch right-to-left"
 msgstr ""

@@ -39,8 +39,24 @@
 
   <screenshots>
     <screenshot type="default">
-      <caption>Booklet preview</caption>
-      <image>https://raw.githubusercontent.com/Boomaga/boomaga/master/flatpak/screenshots/booklet.png</image>
+      <caption>Main window (preview a document)</caption>
+      <image>https://raw.githubusercontent.com/Boomaga/boomaga/f6ee4d8bfe64570e6b6010faeb75158a32503a8f/flatpak/screenshots/mainwindow.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Fit eight pages on a single sheet to save paper</caption>
+      <image>https://raw.githubusercontent.com/Boomaga/boomaga/f6ee4d8bfe64570e6b6010faeb75158a32503a8f/flatpak/screenshots/mainwindow_8_up_vertical.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Printer settings</caption>
+      <image>https://raw.githubusercontent.com/Boomaga/boomaga/f6ee4d8bfe64570e6b6010faeb75158a32503a8f/flatpak/screenshots/printer_settings1.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Export the result as a PDF file with its own title, author and keywords</caption>
+      <image>https://raw.githubusercontent.com/Boomaga/boomaga/f6ee4d8bfe64570e6b6010faeb75158a32503a8f/flatpak/screenshots/export.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Preferences: Split long documents into sub-booklets and switch right-to-left</caption>
+      <image>https://raw.githubusercontent.com/Boomaga/boomaga/f6ee4d8bfe64570e6b6010faeb75158a32503a8f/flatpak/screenshots/preferences.png</image>
     </screenshot>
   </screenshots>
 
