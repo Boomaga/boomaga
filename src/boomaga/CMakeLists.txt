@@ -228,6 +228,13 @@ qt6_add_translation(QM_FILES ${TS_FILES})
 
 add_executable(boomaga ${HEADERS} ${SOURCES} ${QM_FILES} ${QRC_SOURCES} ${TRANSLATORS_INFO_QRC})
 target_link_libraries(boomaga ${LIBRARIES} Qt6::Widgets Qt6::PrintSupport Qt6::DBus)
+
+# The file transfer portal, for files dropped from outside of the sandbox.
+# KCoreAddons is a part of the org.kde.Platform runtime.
+if (FLATPAK)
+    find_package(KF6CoreAddons REQUIRED)
+    target_link_libraries(boomaga KF6::CoreAddons)
+endif()
 set_target_properties(boomaga PROPERTIES OUTPUT_NAME "boomaga")
 
 

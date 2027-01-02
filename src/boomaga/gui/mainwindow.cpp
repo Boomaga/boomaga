@@ -63,6 +63,10 @@
 #include <QMenu>
 #include <QScrollBar>
 
+#ifdef FLATPAK
+#include <KUrlMimeData>
+#endif
+
 
 /************************************************
 
@@ -273,8 +277,16 @@ void MainWindow::dragEnterEvent(QDragEnterEvent *event)
  * ***********************************************/
 void MainWindow::dropEvent(QDropEvent *event)
 {
+#ifdef FLATPAK
+    // The sandbox hides most of the host files. If the drag source supports the
+    // file transfer portal, this returns paths which are readable for us.
+    const QList<QUrl> urls = KUrlMimeData::urlsFromMimeData(event->mimeData());
+#else
+    const QList<QUrl> urls = event->mimeData()->urls();
+#endif
+
     QStringList files;
-    foreach(QUrl url, event->mimeData()->urls())
+    for (const QUrl &url : urls)
         files << url.toLocalFile();
 
     project->load(files);
