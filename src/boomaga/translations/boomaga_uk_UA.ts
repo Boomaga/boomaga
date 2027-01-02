@@ -217,6 +217,11 @@
         <translation>PDF-файли (*.pdf);;Усі файли (*.*)</translation>
     </message>
     <message>
+        <source>Boomaga has no access to the folder of &quot;%1&quot;.
+Please choose the file with the file selection button.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite file?</source>
         <translation>Перезаписати файл?</translation>
     </message>
@@ -436,6 +441,16 @@ Are you sure you want to overwrite it?</source>
         <source>Sheet %1 of %2</source>
         <comment>Status bar</comment>
         <translation>Акруш %1 з %2</translation>
+    </message>
+    <message>
+        <source>To print from other applications to Boomaga, run the following command in a terminal. This has to be done only once.
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy command</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>This will run the following command in a terminal. sudo will ask for your password if authentication is required.
