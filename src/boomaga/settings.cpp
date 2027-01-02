@@ -182,15 +182,13 @@ void Settings::init()
     setDefaultValue(AutoSave, false);
     setDefaultValue(RightToLeft, qApp->layoutDirection() == Qt::RightToLeft);
 
+#ifndef FLATPAK
+    // The sandbox has no access to the user's folders, so in a Flatpak there are
+    // no default locations. The user selects them with the file chooser portal.
     QString dir = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
     dir = shrinkHomeDir(dir);
     setDefaultValue(AutoSaveDir, QDir(dir).filePath("Boomaga files"));
-
-#ifdef FLATPAK
-    // The home directory isn't accessible from the sandbox
-    setDefaultValue(ExportPDF_FileName, QDir(dir).filePath("Untitled.pdf"));
 #endif
-
 }
 
 

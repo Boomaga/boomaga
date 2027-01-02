@@ -71,6 +71,24 @@ ConfigDialog::ConfigDialog(QWidget *parent) :
     connect(ui->autoSaveDirBtn, SIGNAL(clicked()),
             this, SLOT(openAutoSaveDirDialog()));
 
+#ifdef FLATPAK
+    // There is no default directory in the sandbox, so ask for it when the user
+    // turns autosaving on. A saved directory may be inaccessible, too.
+    connect(ui->autoSaveGroupBox, &QGroupBox::clicked,
+            this, [this](bool checked) {
+                auto isUsable = [this]() {
+                    const QString dir = expandHomeDir(ui->autoSaveDirEdit->text());
+                    return !dir.isEmpty() && !isSandboxPrivatePath(dir);
+                };
+
+                if (!checked || isUsable())
+                    return;
+
+                openAutoSaveDirDialog();
+                ui->autoSaveGroupBox->setChecked(isUsable());
+            });
+#endif
+
 #if MAC_UPDATER
     ui->updateGroupBox->setVisible(true);
     connect(ui->updateNowBtn, &QPushButton::clicked,
@@ -204,6 +222,11 @@ void ConfigDialog::openAutoSaveDirDialog()
 {
 
     QString dir = expandHomeDir(ui->autoSaveDirEdit->text());
+#ifdef FLATPAK
+    // Paths inside the sandbox mean nothing to the file dialog of the host.
+    if (dir.isEmpty() || isDocumentPortalPath(dir))
+        dir = QDir::homePath();
+#endif
     dir = QFileDialog::getExistingDirectory(this, tr("Select directory for saved jobs."), dir);
     if (!dir.isEmpty())
     {

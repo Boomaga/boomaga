@@ -1665,7 +1665,7 @@ void MainWindow::saveAuto()
 
     qDebug() << dir;
 
-    if (isSandboxPrivatePath(dir) || !QDir().mkpath(dir))
+    if (dir.isEmpty() || isSandboxPrivatePath(dir) || !QDir().mkpath(dir))
     {
         qWarning() << QString("Can't create autosave directory '%1'").arg(dir);
         QMessageBox::warning(this, tr("Auto saving"), tr("I can't create directory \"%1\"")

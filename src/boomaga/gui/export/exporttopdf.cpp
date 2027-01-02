@@ -65,9 +65,19 @@ ExportToPdf::~ExportToPdf()
  ************************************************/
 void ExportToPdf::selectFile()
 {
+    QString startPath = this->outFileName().isEmpty() ? QDir::homePath() : this->outFileName();
+#ifdef FLATPAK
+    // A portal directory holds a single file, it's useless as a starting point.
+    // Suggest a name with the extension, we can't add it to a portal path later.
+    if (this->outFileName().isEmpty())
+        startPath = QDir::home().filePath("Untitled.pdf");
+    else if (isDocumentPortalPath(this->outFileName()))
+        startPath = QDir::home().filePath(QFileInfo(this->outFileName()).fileName());
+#endif
+
     QString file = QFileDialog::getSaveFileName(
                 this, this->windowTitle(),
-                (this->outFileName().isEmpty() ? QDir::homePath() : this->outFileName()),
+                startPath,
                 tr("PDF files (*.pdf);;All files (*.*)"),
                 0,
                 QFileDialog::DontConfirmOverwrite);
