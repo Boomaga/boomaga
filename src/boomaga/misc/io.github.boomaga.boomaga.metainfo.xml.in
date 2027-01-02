@@ -19,6 +19,11 @@
       <li>Print on both sides, even if the printer does not support duplex printing</li>
       <li>Export the result as a PDF file</li>
     </ul>
+    <p>Why you may need it:</p>
+    <ul>
+      <li>Think of all the times you were getting on paper something different than you expected. You may once have forgotten to give the number of pages in the print box, or a document from your office program did not fit the sheet. Boomaga lets you preview the document before actually printing it, to see what the final version will look like.</li>
+      <li>Let's say you wish to print out and read a few documents in peace and quiet. The conventional printout produces several A4 sheaves, which are awkward to read and store. Boomaga gets you one compact A5 booklet. It is more convenient to read than the A4 format, fits snugly into a bookshelf and takes much less paper.</li>
+    </ul>
     <p>Boomaga can also act as a virtual printer, so that you can print to it from any other application. In the Flatpak version, a CUPS backend has to be installed on the host for this. Select "Add Boomaga as virtual printer" in the Help menu to see the required command.</p>
   </description>
 
