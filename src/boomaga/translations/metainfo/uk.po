@@ -1,0 +1,88 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Boomaga team
+# This file is distributed under the same license as the Boomaga package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Boomaga\n"
+"Report-Msgid-Bugs-To: https://github.com/Boomaga/boomaga/issues\n"
+"POT-Creation-Date: 2027-01-01 21:24-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+msgid "Boomaga"
+msgstr ""
+
+msgid "Preview and rearrange documents before sending them to printer"
+msgstr ""
+
+msgid ""
+"Boomaga (BOOklet MAnager) lets you view and rearrange documents before "
+"sending them to a physical printer."
+msgstr ""
+
+msgid "Put several documents together and print them as one"
+msgstr ""
+
+msgid "Print 1, 2, 4 or 8 pages per sheet, or a booklet"
+msgstr ""
+
+msgid "Rotate, delete and insert pages"
+msgstr ""
+
+msgid ""
+"Print on both sides, even if the printer does not support duplex printing"
+msgstr ""
+
+msgid "Export the result as a PDF file"
+msgstr ""
+
+msgid "Why you may need it:"
+msgstr ""
+
+msgid ""
+"Think of all the times you were getting on paper something different than "
+"you expected. You may once have forgotten to give the number of pages in the "
+"print box, or a document from your office program did not fit the sheet. "
+"Boomaga lets you preview the document before actually printing it, to see "
+"what the final version will look like."
+msgstr ""
+
+msgid ""
+"Let's say you wish to print out and read a few documents in peace and quiet. "
+"The conventional printout produces several A4 sheaves, which are awkward to "
+"read and store. Boomaga gets you one compact A5 booklet. It is more "
+"convenient to read than the A4 format, fits snugly into a bookshelf and "
+"takes much less paper."
+msgstr ""
+
+msgid ""
+"Boomaga can also act as a virtual printer, so that you can print to it from "
+"any other application. In the Flatpak version, a CUPS backend has to be "
+"installed on the host for this. Select \"Add Boomaga as virtual printer\" in "
+"the Help menu to see the required command."
+msgstr ""
+
+msgid "Main window (preview a document)"
+msgstr ""
+
+msgid "Fit eight pages on a single sheet to save paper"
+msgstr ""
+
+msgid "Printer settings"
+msgstr ""
+
+msgid "Export the result as a PDF file with its own title, author and keywords"
+msgstr ""
+
+msgid ""
+"Preferences: Split long documents into sub-booklets and switch right-to-left"
+msgstr ""
