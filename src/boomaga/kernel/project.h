@@ -102,8 +102,8 @@ class Project : public QObject
 {
     Q_OBJECT
 public:
-    static const int MinScale = 25;
-    static const int MaxScale = 200;
+    static constexpr int MinScale = 25;
+    static constexpr int MaxScale = 200;
 
     enum PagesType
     {
