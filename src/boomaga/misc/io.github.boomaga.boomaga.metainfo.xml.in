@@ -74,6 +74,14 @@
   </recommends>
 
   <releases>
+    <release version="4.0.2" date="2027-01-02">
+      <url type="details">https://github.com/Boomaga/boomaga/releases/tag/v4.0.2</url>
+      <description translate="no">
+        <ul>
+          <li>use portal for autosave and exporting pdfs</li>
+        </ul>
+      </description>
+    </release>
     <release version="4.0.1" date="2027-01-01">
       <url type="details">https://github.com/Boomaga/boomaga/releases/tag/v4.0.1</url>
       <description translate="no">
