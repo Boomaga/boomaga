@@ -184,3 +184,9 @@ License
 
 Boomaga is licensed under the [GNU Lesser General Public License, version 2.1 or later](LICENSE).
 A few files have a different license, see [NOTICE](NOTICE).
+
+AI disclosure
+=============
+
+Boomaga is in development since 2013, and has been mostly developed by human beings. 
+In 2026, Codex and Claude Code assisted port it to Qt6, and to fix some bugs.
