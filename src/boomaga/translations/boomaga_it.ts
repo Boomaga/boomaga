@@ -60,6 +60,23 @@
         <translation>Un ringraziamento speciale a:</translation>
     </message>
     <message>
+        <source>%1 project (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 (%2) - PDF rendering library, licensed under the GPL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;a href=&apos;%1&apos;&gt;%2 icon&lt;/a&gt; designed by %3 from %4</source>
+        <extracomment>%1 is the link URL, %2 the application name, %3 the designer and %4 the icon site.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 (%2) - icons for application</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>If you want to help translate, join the Boomaga translation team on &lt;a %1&gt;Weblate&lt;/a&gt;.</source>
         <translation type="unfinished"></translation>
     </message>
