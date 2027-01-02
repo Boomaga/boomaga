@@ -61,8 +61,8 @@
   </screenshots>
 
   <branding>
-    <color type="primary" scheme_preference="light">#c3caf0</color>
-    <color type="primary" scheme_preference="dark">#2b3569</color>
+    <color type="primary" scheme_preference="light">#f8e45c</color>
+    <color type="primary" scheme_preference="dark">#77767b</color>
   </branding>
 
   <content_rating type="oars-1.1"/>
