@@ -26,6 +26,7 @@
 #include "boomagatypes.h"
 #include <QDebug>
 #include <QDir>
+#include <QRegularExpression>
 #include <QStandardPaths>
 #include <QStorageInfo>
 #include <QUuid>
@@ -181,6 +182,16 @@ bool isSandboxPrivatePath(const QString &path)
         fi.setFile(fi.absolutePath());
 
     return QStorageInfo(fi.absoluteFilePath()).fileSystemType() == "tmpfs";
+}
+
+
+/************************************************
+ *
+ ************************************************/
+bool isDocumentPortalPath(const QString &path)
+{
+    static const QRegularExpression re("^/run/(user/[0-9]+|flatpak)/doc/");
+    return re.match(path).hasMatch();
 }
 
 

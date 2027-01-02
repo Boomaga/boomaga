@@ -1505,6 +1505,17 @@ void MainWindow::deleteJob()
 
 
 /************************************************
+ The directory to start the file dialogs in.
+ ************************************************/
+static QString lastUsedDir()
+{
+    // A portal directory holds a single file, it's useless as a starting point.
+    QString dir = settings->value(Settings::SaveDir).toString();
+    return isDocumentPortalPath(dir + "/") ? QDir::homePath() : dir;
+}
+
+
+/************************************************
 
  ************************************************/
 void MainWindow::save()
@@ -1521,15 +1532,16 @@ void MainWindow::saveAs(const QString &fileName)
     QString file = fileName;
     if (file.isEmpty())
     {
+        // Suggest a name with the extension, we can't add it to a portal path later.
         file = QFileDialog::getSaveFileName(
                     this, this->windowTitle(),
-                    settings->value(Settings::SaveDir).toString(),
+                    QDir(lastUsedDir()).filePath("Untitled.boo"),
                     tr("Boomaga files (*.boo);;All files (*.*)"));
 
         if (file.isEmpty())
             return;
 
-        if (QFileInfo(file).suffix().toLower() != "boo")
+        if (QFileInfo(file).suffix().toLower() != "boo" && !isDocumentPortalPath(file))
             file += ".boo";
     }
 
@@ -1582,7 +1594,7 @@ void MainWindow::load()
 {
     QFileDialog dialog(
                 this, this->windowTitle(),
-                settings->value(Settings::SaveDir).toString(),
+                lastUsedDir(),
                 tr("All supported files (*.pdf *.boo);;Boomaga files (*.boo);;PDF files (*.pdf);;All files (*.*)"));
 
     dialog.setFileMode(QFileDialog::ExistingFiles);

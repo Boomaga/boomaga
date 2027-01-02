@@ -162,6 +162,11 @@ QString boomagaChacheDir();
 /// written there would be lost when Boomaga is closed.
 bool isSandboxPrivatePath(const QString &path);
 
+/// Returns true if the path was given to us by the document portal. Only this
+/// exact file name is shared with the host. Any other name in the same directory
+/// becomes a hidden temporary file, so the name must not be changed.
+bool isDocumentPortalPath(const QString &path);
+
 QString appUUID();
 QString genTmpFileName(const QString &suffix);
 
