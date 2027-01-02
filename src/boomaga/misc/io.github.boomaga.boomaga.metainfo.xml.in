@@ -7,7 +7,7 @@
   <project_license>LGPL-2.1-or-later AND GPL-2.0-or-later</project_license>
 
   <developer id="io.github.boomaga">
-    <name>Boomaga team</name>
+    <name translate="no">Boomaga team</name>
   </developer>
 
   <description>
@@ -60,7 +60,7 @@
   <releases>
     <release version="4.0.1" date="2027-01-01">
       <url type="details">https://github.com/Boomaga/boomaga/releases/tag/v4.0.1</url>
-      <description>
+      <description translate="no">
         <ul>
           <li>Boomaga can be built as a Flatpak</li>
         </ul>
@@ -68,7 +68,7 @@
     </release>
     <release version="4.0.0" date="2026-12-31">
       <url type="details">https://github.com/Boomaga/boomaga/releases/tag/v4.0.0</url>
-      <description>
+      <description translate="no">
         <ul>
           <li>Support for small screens</li>
           <li>Page scale option in the layout panel</li>

@@ -94,7 +94,7 @@ perl -0pi -e '
     my $release = <<"END";
     <release version="$ENV{RELEASE_VERSION}"$type date="$ENV{RELEASE_DATE}">
       <url type="details">https://github.com/Boomaga/boomaga/releases/tag/$ENV{RELEASE_TAG}</url>
-      <description>
+      <description translate="no">
         <ul>
           <li>$message</li>
         </ul>

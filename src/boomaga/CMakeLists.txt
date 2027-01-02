@@ -272,9 +272,8 @@ else()
 
     install(FILES   ${CMAKE_CURRENT_BINARY_DIR}/${APP_ID}.desktop DESTINATION "share/applications")
 
-    configure_file(misc/${FLATHUB_APP_ID}.metainfo.xml.in
-                   ${CMAKE_CURRENT_BINARY_DIR}/${FLATHUB_APP_ID}.metainfo.xml
-                   @ONLY)
+    include(cmake/CreateMetainfoFile.cmake)
+    CREATE_METAINFO_FILE(misc/${FLATHUB_APP_ID}.metainfo.xml.in ${CMAKE_CURRENT_BINARY_DIR}/${FLATHUB_APP_ID}.metainfo.xml translations/metainfo)
     install(FILES   ${CMAKE_CURRENT_BINARY_DIR}/${FLATHUB_APP_ID}.metainfo.xml DESTINATION "share/metainfo")
 
     install(FILES   misc/boomaga.xml        DESTINATION "share/mime/packages" RENAME "${APP_ID}.xml")
