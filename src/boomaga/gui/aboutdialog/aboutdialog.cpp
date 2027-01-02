@@ -61,7 +61,6 @@ AboutDialog::AboutDialog(QWidget *parent) :
 
     ui->thanksBrowser->setHtml(css + thanksText());
     ui->thanksBrowser->viewport()->setAutoFillBackground(false);
-    ui->thanksTab->setVisible(false);
 
     ui->translationsBrowser->setHtml(css + translationsText());
     ui->translationsBrowser->viewport()->setAutoFillBackground(false);
@@ -159,15 +158,16 @@ QString AboutDialog::authorsText() const
  ************************************************/
 QString AboutDialog::thanksText() const
 {
-    return QString(
-                "%1"
-                "<ul>"
-                "<li>CUPS project (http://www.cups.org)</li>"
-                "<li>Poppler (https://poppler.freedesktop.org) - PDF rendering library, licensed under the GPL</li>"
-                "<li>FlatIcon (https://www.flaticon.com) - main icon for application</li>"
-                "<li>Icons8 (https://icons8.com/) - icons for application</li>"
-                "</ul>"
-                ).arg(tr("Special thanks to:"));
+    return QString("%1<ul><li>%2</li><li>%3</li><li>%4</li><li>%5</li></ul>").arg(
+                tr("Special thanks to:"),
+                tr("%1 project (%2)").arg("CUPS", "http://www.cups.org"),
+                tr("%1 (%2) - PDF rendering library, licensed under the GPL")
+                    .arg("Poppler", "https://poppler.freedesktop.org"),
+                //: %1 is the link URL, %2 the application name, %3 the designer and %4 the icon site.
+                tr("<a href='%1'>%2 icon</a> designed by %3 from %4")
+                    .arg("https://www.flaticon.com/free-icon/printer_216211", "Boomaga", "Prosymbols", "Flaticon"),
+                tr("%1 (%2) - icons for application").arg("Icons8", "https://icons8.com/")
+                );
 }
 
 
