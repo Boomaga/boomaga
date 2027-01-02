@@ -1,9 +1,9 @@
 # <img src="src/boomaga/misc/images/mainicon/boomaga.svg" align="left" width="100" height="100">  <br> Boomaga      &nbsp;   ![Release](https://img.shields.io/github/v/release/Boomaga/boomaga)
 
 
-[Homepage](http://www.boomaga.org) | 
-[Screenshots](http://www.boomaga.org/screenshots/) | 
-[Download](http://www.boomaga.org/download/)
+[Homepage](https://boomaga.github.io) | 
+[Screenshots](https://boomaga.github.io/screenshots/) | 
+[Download](https://boomaga.github.io/download/)
 
 
   <a href="https://www.star-history.com/?repos=boomaga%2Fboomaga&type=date&legend=bottom-right">

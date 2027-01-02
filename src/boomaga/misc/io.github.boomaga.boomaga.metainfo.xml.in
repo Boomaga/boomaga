@@ -32,7 +32,7 @@
     <binary>boomaga</binary>
   </provides>
 
-  <url type="homepage">https://www.boomaga.org/</url>
+  <url type="homepage">https://boomaga.github.io/</url>
   <url type="bugtracker">https://github.com/Boomaga/boomaga/issues</url>
   <url type="vcs-browser">https://github.com/Boomaga/boomaga</url>
   <url type="translate">https://hosted.weblate.org/engage/boomaga/</url>

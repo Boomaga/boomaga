@@ -47,7 +47,7 @@
 	</array>
 
 	<key>SUFeedURL</key>
-	<string>https://www.boomaga.org/download/feed.xml</string>
+	<string>https://boomaga.github.io/download/feed.xml</string>
 
 </dict>
 </plist>
